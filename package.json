@@ -28,19 +28,19 @@
 		"zip": "bash scripts/zip.sh"
 	},
 	"dependencies": {
-		"@wxt-dev/i18n": "^0.2.8",
+		"@wxt-dev/i18n": "^0.2.9",
 		"clsx": "^2.1.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"@types/bun": "^1.4.4",
-		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
+		"@types/bun": "^1.4.5",
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
 		"@types/selenium-webdriver": "^4.35.7",
 		"@types/webextension-polyfill": "^0.12.6",
 		"@wxt-dev/module-react": "^1.2.2",
-		"selenium-webdriver": "^4.53.0",
+		"selenium-webdriver": "^4.54.0",
 		"typescript": "^7.0.2",
 		"web-ext": "^10.8.0",
 		"wxt": "^0.21.5"
