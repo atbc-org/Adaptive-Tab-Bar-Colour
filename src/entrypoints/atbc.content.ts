@@ -1,6 +1,5 @@
 let colourDataCache: TabColourData | undefined;
 let querySelectorCache: string | undefined;
-let themeColourCache: TabThemeColourData | undefined;
 
 let dispatchTimeout: ReturnType<typeof setTimeout> | undefined;
 let dispatchFrame: number | undefined;
@@ -15,20 +14,25 @@ function handleMessage(
 ): void {
 	if (message.header === "SETUP_SCRIPT") {
 		querySelectorCache = message.query;
-		themeColourCache = undefined;
 		switch (message.mode) {
 			case "suspend":
 				disableDynamic();
 				sendResponse();
 				break;
-			case "static":
+			case "static": {
 				disableDynamic();
-				sendResponse(colourDataCache ?? getColourData());
+				const colourData = colourDataCache ?? getColourData();
+				sendResponse(colourData);
+				colourDataCache = colourData;
 				break;
-			case "dynamic":
+			}
+			case "dynamic": {
 				enableDynamic();
-				sendResponse(getColourData());
+				const colourData = getColourData();
+				sendResponse(colourData);
+				colourDataCache = colourData;
 				break;
+			}
 		}
 	} else if (message.header === "SET_THEME_COLOUR") {
 		setThemeColour(message.colour);
@@ -64,19 +68,16 @@ async function sendMessageOnLoad(attempt: number = 0) {
 /** Retrieves the colour data from the current page. */
 function getColourData(): TabColourData {
 	const page = getPageColourData();
-	const tabColourData: TabColourData = {
+	return {
 		page,
 		theme: getThemeColourData(),
 		query: getQueryColourData(),
 		special: page.length > 0 ? "none" : getSpecialColourData(),
 	};
-	colourDataCache = tabColourData;
-	return tabColourData;
 }
 
 /** Extracts the theme colour from meta tags. */
 function getThemeColourData(): TabThemeColourData {
-	if (themeColourCache) return themeColourCache;
 	const metaThemeColour = document.querySelector<HTMLMetaElement>(
 		`meta[name="theme-color"]:not([media])`,
 	);
@@ -88,10 +89,10 @@ function getThemeColourData(): TabThemeColourData {
 		document.querySelector<HTMLMetaElement>(
 			`meta[name="theme-color"][media="(prefers-color-scheme: dark)"]`,
 		) ?? metaThemeColour;
-	return (themeColourCache = {
+	return {
 		light: metaThemeColourLight?.content,
 		dark: metaThemeColourDark?.content,
-	});
+	};
 }
 
 /** Extracts visible element colours from the top of the viewport. */
@@ -233,6 +234,7 @@ async function dispatchColour(): Promise<void> {
 			header: "UPDATE_COLOUR",
 			colour: nextColourData,
 		});
+		colourDataCache = nextColourData;
 	} catch {
 		console.warn("Failed to send colour to ATBC background.");
 	}
@@ -253,10 +255,7 @@ function isMetaThemeColour(node: Node): node is HTMLMetaElement {
 
 const darkReaderObserver = new MutationObserver(sendColour);
 
-const metaThemeColourObserver = new MutationObserver(() => {
-	themeColourCache = undefined;
-	sendColour();
-});
+const metaThemeColourObserver = new MutationObserver(sendColour);
 
 const metaTagObserver = new MutationObserver((mutationList) => {
 	let changed = false;
@@ -275,7 +274,6 @@ const metaTagObserver = new MutationObserver((mutationList) => {
 		}
 	}
 	if (!changed) return;
-	themeColourCache = undefined;
 	sendColour();
 });
 
