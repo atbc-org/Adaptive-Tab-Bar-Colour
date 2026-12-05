@@ -83,7 +83,7 @@
 		left: calc(5 * var(--unit-8) - var(--width));
 
 		&::before {
-			left: calc(100% - 3 * var(--unit-8));
+			left: calc(100% - var(--unit-16) - var(--unit-12));
 		}
 	}
 
@@ -91,7 +91,7 @@
 		left: calc(-1 * var(--unit-8));
 
 		&::before {
-			left: calc(3 * var(--unit-8));
+			left: calc(var(--unit-16) + var(--unit-12));
 		}
 	}
 
@@ -136,7 +136,7 @@
 	.plane {
 		--correction: calc(-0.5 * var(--unit));
 		position: relative;
-		outline: var(--unit) var(--panel) solid;
+		outline: var(--unit) var(--panel-alt, var(--app-0)) solid;
 		outline-offset: var(--correction);
 		border-radius: var(--unit-8);
 		background-image:
