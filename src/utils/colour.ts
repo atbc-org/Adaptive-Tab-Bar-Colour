@@ -254,6 +254,15 @@ export class Colour {
 		}
 	}
 
+	/** Returns black or white text, whichever contrasts more with this colour. */
+	contrastingText(): "#000000" | "#ffffff" {
+		const black = new Colour().rgba(0, 0, 0, 1);
+		const white = new Colour().rgba(255, 255, 255, 1);
+		return this.#contrastRatio(black) >= this.#contrastRatio(white)
+			? "#000000"
+			: "#ffffff";
+	}
+
 	/**
 	 * Calculates the contrast ratio between this colour and another colour.
 	 *
