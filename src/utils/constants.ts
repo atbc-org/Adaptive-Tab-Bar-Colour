@@ -44,7 +44,7 @@ export const mozillaPageColour = Object.freeze({
 	"content.cdn.mozilla.net": { light: new Colour("#ffffff"), dark: new Colour("#1c1b22") },
 	"discovery.addons.mozilla.org": { light: new Colour("#ffffff"), dark: new Colour("#1c1b22") },
 	"install.mozilla.org": { light: new Colour("#ffffff"), dark: new Colour("#1c1b22") },
-	"support.mozilla.org": { light: new Colour("#ffffff"), dark: new Colour("#ffffff") },
+	"support.mozilla.org": { light: new Colour("#ffffff"), dark: new Colour("#101318") },
 } as Record<string, Record<Scheme, Colour> | undefined>);
 
 // prettier-ignore

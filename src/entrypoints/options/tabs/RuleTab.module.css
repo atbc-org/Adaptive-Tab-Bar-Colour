@@ -40,14 +40,14 @@ main.rule-tab {
 				transform: rotate(180deg);
 			}
 
-			&:hover {
+			&:hover,
+			&.is-open {
 				background-color: transparent;
 				color: var(--text-secondary);
 			}
 
 			&:active {
 				background-color: transparent;
-				color: var(--text-primary);
 			}
 		}
 

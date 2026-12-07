@@ -205,8 +205,7 @@ export default function RuleTab({ pref, ready }: RuleTabProps) {
 			<div className={styles.ruleHelp}>
 				<Popover
 					inline
-					showCancel={false}
-					confirmLabel={i18n.t("ok")}
+					buttons={[{ label: i18n.t("ok") }]}
 					content={
 						<div className={styles.ruleHelpContent}>
 							<p>{i18n.t("ruleOrderExplanation")}</p>
@@ -252,7 +251,12 @@ export default function RuleTab({ pref, ready }: RuleTabProps) {
 								styles.ruleHelpButton,
 								isOpen && styles.isOpen,
 							)}
-							onClick={open}
+							onPointerDown={(event) => {
+								if (event.button === 0) open();
+							}}
+							onClick={(event) => {
+								if (event.detail === 0) open();
+							}}
 						>
 							<span>{i18n.t("howDoRulesWork")}</span>
 							<Icon type="chevron" />
