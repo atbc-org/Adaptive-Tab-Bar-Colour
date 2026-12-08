@@ -3,7 +3,7 @@
  *
  * @see https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme
  */
-function buildTheme(
+export function buildTheme(
 	colour: Colour,
 	scheme: Scheme,
 	prefs: Prefs,
@@ -15,6 +15,9 @@ function buildTheme(
 		colour.brightness(lightDark(-1.5, 1) * value).toRGBA();
 
 	const primaryColour = lightDark("#000000", "#ffffff");
+	const selectedTabColour = colour.brightness(
+		lightDark(-1.5, 1) * prefs.theme.tabSelected,
+	);
 	const secondaryColour = lightDark("#0000001c", "#ffffff1c");
 	const accentColour = prefs.advanced.overwriteAccentColour
 		? lightDark(
@@ -45,8 +48,8 @@ function buildTheme(
 			sidebar_text: primaryColour,
 			tab_background_text: primaryColour,
 			tab_line: css(prefs.theme.tabSelectedBorder + prefs.theme.tabSelected),
-			tab_selected: css(prefs.theme.tabSelected),
-			tab_text: primaryColour,
+			tab_selected: selectedTabColour.toRGBA(),
+			tab_text: selectedTabColour.contrastingText(),
 			toolbar: css(prefs.theme.toolbar),
 			toolbar_bottom_separator: css(prefs.theme.toolbarBorder + prefs.theme.toolbar),
 			toolbar_field: css(prefs.theme.toolbarField),
