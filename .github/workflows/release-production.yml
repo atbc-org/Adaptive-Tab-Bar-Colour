@@ -15,7 +15,7 @@ on:
         type: string
 
 jobs:
-  run:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: >
@@ -29,7 +29,6 @@ jobs:
       url: https://addons.mozilla.org/firefox/addon/adaptive-tab-bar-colour/
     permissions:
       contents: write
-      deployments: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -39,17 +38,20 @@ jobs:
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
       - name: Install Dependencies
-        run: bun install --frozen-lockfile --silent
+        run: bun install --frozen-lockfile
       - name: Build And Upload To AMO (Production)
+        id: build
         env:
           FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
           RELEASE_NOTES:
             ${{ github.event.pull_request.body || inputs.notes || '' }}
-        run: bash scripts/release.sh build_and_sign_production "$RELEASE_NOTES"
-      - name: Tag And Create GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_NOTES:
-            ${{ github.event.pull_request.body || inputs.notes || '' }}
-        run: bash scripts/release.sh create_production_release "$RELEASE_NOTES"
+        run: bash scripts/release.sh sign_production "$RELEASE_NOTES"
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.build.outputs.version }}
+          name: v${{ steps.build.outputs.version }}
+          target_commitish:
+            ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          body: ${{ github.event.pull_request.body || inputs.notes || '' }}

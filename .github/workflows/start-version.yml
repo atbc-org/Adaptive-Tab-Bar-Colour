@@ -22,7 +22,7 @@ jobs:
           ref: main
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
-      - name: Add Release Branch
+      - name: Create Release Branch
         env:
           VERSION: ${{ inputs.version }}
-        run: bash scripts/release.sh add_release_branch "$VERSION"
+        run: bash scripts/release.sh create_release_branch "$VERSION"

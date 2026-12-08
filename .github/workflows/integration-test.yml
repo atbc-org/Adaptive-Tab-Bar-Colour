@@ -1,8 +1,6 @@
 name: Integration Test
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main, release/**]
 
@@ -18,14 +16,14 @@ jobs:
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
       - name: Install Dependencies
-        run: bun install --frozen-lockfile --silent
+        run: bun install --frozen-lockfile
       - name: Typecheck
         run: bun run typecheck
       - name: Lint Code Style
         run: bun run lint
       - name: Setup Firefox
         uses: browser-actions/setup-firefox@v1
-      - name: Build Clean Extension
-        run: bash scripts/zip.sh --clean
+      - name: Build Extension
+        run: bun run build
       - name: Run Headless Tests
-        run: bun run test:headless --silent
+        run: bun run test:headless

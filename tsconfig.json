@@ -1,5 +1,16 @@
 {
-	"compilerOptions": { "allowJs": false, "jsx": "react-jsx", "strict": true },
+	"compilerOptions": {
+		"allowJs": false,
+		"jsx": "react-jsx",
+		"strict": true,
+		"types": ["bun"]
+	},
 	"extends": "./.wxt/tsconfig.json",
-	"include": [".wxt/wxt.d.ts", "src/**/*.ts", "src/**/*.tsx", "wxt.config.ts"]
+	"include": [
+		".wxt/wxt.d.ts",
+		"src/**/*.ts",
+		"src/**/*.tsx",
+		"tests/**/*.ts",
+		"wxt.config.ts"
+	]
 }

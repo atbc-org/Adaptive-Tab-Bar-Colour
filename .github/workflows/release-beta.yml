@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  run:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: startsWith(github.ref, 'refs/heads/release/')
@@ -25,21 +25,26 @@ jobs:
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
       - name: Install Dependencies
-        run: bun install --frozen-lockfile --silent
+        run: bun install --frozen-lockfile
       - name: Prepare Version
         id: version
-        run: bash scripts/release.sh prepare_beta_version
+        run: bash scripts/release.sh prepare_beta
       - name: Build And Upload To AMO (Beta)
+        id: sign
         env:
           FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
           BETA_VERSION: ${{ steps.version.outputs.beta_version }}
-        run: bash scripts/release.sh build_and_sign_beta "$BETA_VERSION"
-      - name: Tag And Create GitHub Pre-release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BETA_TAG: ${{ steps.version.outputs.beta_tag }}
-          BETA_VERSION: ${{ steps.version.outputs.beta_version }}
-        run:
-          bash scripts/release.sh create_beta_release "$BETA_TAG"
-          "$BETA_VERSION"
+        run: bash scripts/release.sh sign_beta "$BETA_VERSION"
+      - name: Create GitHub Pre-release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version.outputs.beta_tag }}
+          name: ${{ steps.version.outputs.beta_tag }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          body:
+            ${{ steps.sign.outputs.pending == 'true' && 'Build is waiting for
+            approval on AMO.' || '' }}
+          files: .output/*.xpi
+          fail_on_unmatched_files: false
