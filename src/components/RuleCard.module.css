@@ -44,7 +44,7 @@
 				grid-row: 1;
 			}
 
-			select {
+			> select {
 				grid-column: 2;
 				width: 100%;
 			}
@@ -94,7 +94,7 @@
 		}
 	}
 
-	select {
+	> select {
 		border-radius: var(--radius, var(--unit-12));
 		height: var(--unit-32);
 	}
