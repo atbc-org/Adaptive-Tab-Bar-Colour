@@ -193,14 +193,20 @@ export async function launchBrowser(
 		"--allow-system-access",
 	);
 
-	const driver = (await new Builder()
-		.forBrowser("firefox")
-		.setFirefoxOptions(firefoxOptions)
-		.setFirefoxService(service)
-		.build()) as FirefoxDriver;
+	let driver: FirefoxDriver | null = null;
+	try {
+		driver = (await new Builder()
+			.forBrowser("firefox")
+			.setFirefoxOptions(firefoxOptions)
+			.setFirefoxService(service)
+			.build()) as FirefoxDriver;
 
-	await driver.get("about:blank");
-	return { driver, profileDir };
+		await driver.get("about:blank");
+		return { driver, profileDir };
+	} catch (error) {
+		await cleanupBrowser(driver, profileDir);
+		throw error;
+	}
 }
 
 /** Cleans up browser and temporary profile directory. */
@@ -265,11 +271,13 @@ export async function setupTestContext(
 	const headless =
 		process.env.HEADLESS === "true" || process.env.CI === "true";
 	const server = await createServer(port);
-	const webExtPath = await getWebExtPath(OUTPUT_DIR, !headless);
-	const { driver, profileDir } = await launchBrowser({ headless });
-
+	let driver: FirefoxDriver | null = null;
+	let profileDir: string | undefined;
 	let addonId: string | null = null;
+
 	try {
+		const webExtPath = await getWebExtPath(OUTPUT_DIR, !headless);
+		({ driver, profileDir } = await launchBrowser({ headless }));
 		addonId = await driver.installAddon(webExtPath, true);
 		await sleep(500);
 		const extensionUrl = await getExtensionUrl(driver, addonId);
@@ -280,7 +288,7 @@ export async function setupTestContext(
 			port,
 		};
 		const cleanup = async () => {
-			if (addonId) {
+			if (addonId && driver) {
 				try {
 					await driver.uninstallAddon(addonId);
 				} catch {}
@@ -290,7 +298,7 @@ export async function setupTestContext(
 		};
 		return { context, cleanup };
 	} catch (error) {
-		if (addonId) {
+		if (addonId && driver) {
 			try {
 				await driver.uninstallAddon(addonId);
 			} catch {}
@@ -425,7 +433,8 @@ export async function getI18n(
 	key: string,
 ): Promise<string> {
 	return (await driver.executeScript(
-		(msgKey: string) => browser.i18n.getMessage(msgKey),
+		(msgKey: string) =>
+			(browser.i18n.getMessage as (name: string) => string)(msgKey),
 		key,
 	)) as string;
 }

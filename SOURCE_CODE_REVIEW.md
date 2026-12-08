@@ -4,8 +4,7 @@ This document contains instructions for Mozilla reviewers to build the Adaptive 
 
 ## Prerequisites
 
-- Node.js (v20 or higher)
-- npm
+- [Bun](https://bun.sh/) (v1.4 or higher)
 
 ## Build Steps
 
@@ -13,11 +12,11 @@ This document contains instructions for Mozilla reviewers to build the Adaptive 
 2. Open a terminal and navigate to the extracted directory.
 3. Run the following command to install dependencies:
     ```bash
-    npm install
+    bun install --frozen-lockfile
     ```
 4. Run the following command to build the extension:
     ```bash
-    npm run build
+    bun run build
     ```
 
 ## Build Output

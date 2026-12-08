@@ -9,7 +9,6 @@ export type TestContext = {
 };
 
 declare global {
-	const browser: typeof import("wxt/browser").browser;
 	const Services: {
 		prefs: { getStringPref(pref: string, defaultValue?: string): string };
 	};

@@ -58,7 +58,7 @@ When adding a new language, provide a translated store description in [`.github/
 
 Ensure the following software is installed:
 
-- [Bun](https://bun.com/) (v1.2 or higher)
+- [Bun](https://bun.com/) (v1.4 or higher)
 - [Firefox](https://www.firefox.com/) or [Firefox Developer Edition](https://www.mozilla.org/firefox/developer/)
 
 To set up the project locally:

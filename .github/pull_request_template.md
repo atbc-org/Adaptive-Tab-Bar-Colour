@@ -9,8 +9,3 @@ Briefly describe the change and its rationale.
 - [ ] Refactoring
 - [ ] Translation / Documentation
 - [ ] Maintenance / CI
-
-## Verification
-
-- [ ] Extension builds cleanly (`bun run build`)
-- [ ] Tests pass (`bun run test`)

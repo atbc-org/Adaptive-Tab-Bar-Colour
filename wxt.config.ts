@@ -111,12 +111,6 @@ export default defineConfig({
 	zip: {
 		artifactTemplate: "atbc.zip",
 		sourcesTemplate: "atbc-sources.zip",
-		excludeSources: [
-			".github/**",
-			"scripts/**",
-			"tests/**",
-			"README.md",
-			"bunfig.toml",
-		],
+		excludeSources: [".github/**", "scripts/**", "tests/**", "bunfig.toml"],
 	},
 });
