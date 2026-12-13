@@ -41,7 +41,7 @@
 		"@wxt-dev/module-react": "^1.2.2",
 		"selenium-webdriver": "^4.54.0",
 		"typescript": "^7.0.2",
-		"web-ext": "^10.8.0",
+		"web-ext": "^10.9.0",
 		"wxt": "^0.21.5"
 	},
 	"packageManager": "bun@1.4.5"
