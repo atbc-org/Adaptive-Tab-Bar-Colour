@@ -35,13 +35,13 @@
 	},
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/selenium-webdriver": "^4.35.7",
 		"@types/webextension-polyfill": "^0.12.6",
 		"@wxt-dev/module-react": "^1.2.2",
-		"selenium-webdriver": "^4.54.0",
+		"selenium-webdriver": "^4.55.0",
 		"typescript": "^7.0.2",
-		"web-ext": "^10.8.0",
+		"web-ext": "^10.10.0",
 		"wxt": "^0.21.5"
 	},
 	"packageManager": "bun@1.4.5"
