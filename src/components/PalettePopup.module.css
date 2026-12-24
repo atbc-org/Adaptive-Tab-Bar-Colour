@@ -82,16 +82,32 @@
 	&.popup-left {
 		left: calc(5 * var(--unit-8) - var(--width));
 
+		&.popup-south {
+			border-top-right-radius: var(--unit-12);
+		}
+
+		&.popup-north {
+			border-bottom-right-radius: var(--unit-12);
+		}
+
 		&::before {
-			left: calc(100% - var(--unit-16) - var(--unit-12));
+			left: calc(100% - 3 * var(--unit-8));
 		}
 	}
 
 	&.popup-right {
 		left: calc(-1 * var(--unit-8));
 
+		&.popup-south {
+			border-top-left-radius: var(--unit-12);
+		}
+
+		&.popup-north {
+			border-bottom-left-radius: var(--unit-12);
+		}
+
 		&::before {
-			left: calc(var(--unit-16) + var(--unit-12));
+			left: calc(3 * var(--unit-8));
 		}
 	}
 
